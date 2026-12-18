@@ -17,15 +17,22 @@ import javax.swing.JOptionPane;
  */
 public class conectaDAO {
     
+    // Dados de acesso ao banco de dados uc11 (MySQL 8)
+    // Troque a SENHA pela senha do usuario root do seu MySQL
+    private static final String URL = "jdbc:mysql://localhost:3306/uc11"
+            + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
+    private static final String USUARIO = "root";
+    private static final String SENHA = "626580";
+    
     public Connection connectDB(){
         Connection conn = null;
         
         try {
         
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=");
+            conn = DriverManager.getConnection(URL, USUARIO, SENHA);
             
         } catch (SQLException erro){
-            JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao conectar com o banco de dados: " + erro.getMessage());
         }
         return conn;
     }
