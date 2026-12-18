@@ -149,8 +149,21 @@ public class cadastroVIEW extends javax.swing.JFrame {
         produto.setStatus(status);
         
         ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+        boolean cadastrou = produtodao.cadastrarProduto(produto);
         
+        if (cadastrou) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Produto cadastrado com sucesso!");
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+            cadastroNome.requestFocus();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Não foi possível cadastrar o produto.",
+                    "Erro no cadastro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+        
+
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
