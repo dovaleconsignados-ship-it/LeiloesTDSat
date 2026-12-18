@@ -85,7 +85,43 @@ public class ProdutosDAO {
     }
 
     
+    // Busca no banco apenas os produtos com status "Vendido"
+    public ArrayList<ProdutosDTO> listarProdutosVendidos(){
+        
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+        
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return vendidos;
+        }
+        
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ?";
+        
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            resultset = prep.executeQuery();
+            
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                vendidos.add(produto);
+            }
+            
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar produtos vendidos: " + erro.getMessage());
+        } finally {
+            fecharConexao();
+        }
+        
+        return vendidos;
+    }
+    
     // Atualiza o status do produto para "Vendido"
+
     // Retorna true se algum produto foi atualizado e false se o ID nao existe ou houve erro
     public boolean venderProduto(int id){
         
