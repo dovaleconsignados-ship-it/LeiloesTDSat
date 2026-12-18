@@ -141,12 +141,37 @@ public class cadastroVIEW extends javax.swing.JFrame {
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
         ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
+        String nome = cadastroNome.getText().trim();
+        String valor = cadastroValor.getText().trim();
         String status = "A Venda";
+        
+        // Validacao: nome e valor sao obrigatorios
+        if (nome.isEmpty() || valor.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Preencha o nome e o valor do produto.",
+                    "Campos obrigatórios", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // Validacao: o valor precisa ser um numero inteiro maior que zero
+        int valorProduto;
+        try {
+            valorProduto = Integer.parseInt(valor);
+        } catch (NumberFormatException erro) {
+            valorProduto = 0;
+        }
+        if (valorProduto <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Valor inválido. Digite apenas números inteiros maiores que zero (ex.: 1500).",
+                    "Valor inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            cadastroValor.requestFocus();
+            return;
+        }
+        
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
+        produto.setValor(valorProduto);
         produto.setStatus(status);
+
         
         ProdutosDAO produtodao = new ProdutosDAO();
         boolean cadastrou = produtodao.cadastrarProduto(produto);
