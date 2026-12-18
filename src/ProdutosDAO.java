@@ -117,7 +117,8 @@ public class ProdutosDAO {
             fecharConexao();
         }
         
-        return vendidos;
+        return vendidos;                                                                                                                                     
+        
     }
     
     // Atualiza o status do produto para "Vendido"
