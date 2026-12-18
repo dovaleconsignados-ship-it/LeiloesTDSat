@@ -60,7 +60,7 @@ public class ProdutosDAO {
             return listagem;
         }
         
-        String sql = "SELECT id, nome, valor, status FROM produtos"; 
+        String sql = "SELECT id, nome, valor, status FROM produtos";
         
         try {
             prep = conn.prepareStatement(sql);
@@ -85,7 +85,34 @@ public class ProdutosDAO {
     }
 
     
+    // Atualiza o status do produto para "Vendido"
+    // Retorna true se algum produto foi atualizado e false se o ID nao existe ou houve erro
+    public boolean venderProduto(int id){
+        
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return false;
+        }
+        
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+        
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            int linhasAtualizadas = prep.executeUpdate();
+            return linhasAtualizadas > 0;
+            
+        } catch (SQLException erro) {
+            System.out.println("Erro ao vender produto: " + erro.getMessage());
+            return false;
+        } finally {
+            fecharConexao();
+        }
+    }
+    
     private void fecharConexao(){
+
         try {
             if (resultset != null) resultset.close();
             if (prep != null) prep.close();
