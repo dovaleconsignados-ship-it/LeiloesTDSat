@@ -10,6 +10,7 @@
 
 import java.sql.PreparedStatement;
 import java.sql.Connection;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -24,10 +25,22 @@ public class ProdutosDAO {
     
     public void cadastrarProduto (ProdutosDTO produto){
         
+        conn = new conectaDAO().connectDB();
         
-        //conn = new conectaDAO().connectDB();
+        String sql = "INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)";
         
-        
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, produto.getNome());
+            prep.setInt(2, produto.getValor());
+            prep.setString(3, produto.getStatus());
+            prep.executeUpdate();
+            
+        } catch (SQLException erro) {
+            System.out.println("Erro ao cadastrar produto: " + erro.getMessage());
+        } finally {
+            fecharConexao();
+        }
     }
     
     public ArrayList<ProdutosDTO> listarProdutos(){
@@ -35,8 +48,14 @@ public class ProdutosDAO {
         return listagem;
     }
     
-    
-    
+    private void fecharConexao(){
+        try {
+            if (resultset != null) resultset.close();
+            if (prep != null) prep.close();
+            if (conn != null) conn.close();
+        } catch (SQLException erro) {
+            System.out.println("Erro ao fechar a conexão: " + erro.getMessage());
+        }
+    }
         
 }
-
